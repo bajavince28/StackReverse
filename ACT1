@@ -1,0 +1,56 @@
+import java.util.Scanner;
+
+public class StackReverse {
+
+    static class Stack {
+        char[] arr;
+        int top;
+        int max;
+
+        Stack(int size) {
+            max = size;
+            arr = new char[max];
+            top = -1;
+        }
+
+        // PUSH operation
+        void push(char item) {
+            if (top == max - 1) {
+                System.out.println("STACK OVERFLOW");
+                return;
+            }
+            arr[++top] = item;
+        }
+
+        // POP operation
+        char pop() {
+            if (top == -1) {
+                System.out.println("STACK UNDERFLOW");
+                return '\0';
+            }
+            return arr[top--];
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String input = sc.nextLine();
+
+        Stack stack = new Stack(input.length());
+
+        // PUSH all characters into stack
+        for (int i = 0; i < input.length(); i++) {
+            stack.push(input.charAt(i));
+        }
+
+        // POP to reverse
+        System.out.print("Output in reverse: ");
+        for (int i = 0; i < input.length(); i++) {
+            System.out.print(stack.pop());
+        }
+
+        sc.close();
+    }
+}
